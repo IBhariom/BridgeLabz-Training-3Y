@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="3" cellpadding="5" cellspacing="0">
+    <thead>
+      <tr>
+        <th>AlbumID</th>
+        <th>Id</th>
+        <th>Title</th>
+        <th>Url</th>
+      </tr>
+    </thead>
+    <tbody id="tbody">
+      
+    </tbody>
+    </table>
+    <button onclick="getdata()">Get Data</button>
+    <script >
+      let data=[]
+    async function getdata(){
+      try{
+        let res=await fetch("https://jsonplaceholder.typicode.com/photos");
+        data=await res.json();
+        console.log(data);
+        let tbody=document.getElementById("tbody");
+        data.forEach(element=>{
+          let tr=document.createElement("tr");
+          tr.innerHTML=`
+          <td>${element?.albumId}</td>
+          <td>${element?.id}</td>
+          <td>${element?.title}</td>
+          <td>${element?.url}</td>
+          `;
+            // console.log(element?.id);
+            // console.log(element?.postId);
+            // console.log(element?.name);
+            // console.log(element?.email);
+            // console.log(element?.body);
+
+            tbody.appendChild(tr);
+        });
+        console.log("result",data);
+      }
+      catch (error){
+        console.log("error",error);
+      }
+    }
+
+    </script>
+</body>
+</html>

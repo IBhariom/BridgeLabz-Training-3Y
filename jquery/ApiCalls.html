@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <table border="3" cellpadding="5" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>PostId</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Body</th>
+      </tr>
+    </thead>
+    <tbody id="tbody">
+      
+    </tbody>
+    </table>
+    <button onclick="getdata()">Get Data</button>
+  <script >
+    let data=[]
+    async function getdata(){
+      try{
+        let res=await fetch("https://jsonplaceholder.typicode.com/comments");
+        data=await res.json();
+        let tbody=document.getElementById("tbody");
+        data.forEach(element=>{
+          let tr=document.createElement("tr");
+          tr.innerHTML=`
+          <td>${element?.id}</td>
+          <td>${element?.postId}</td>
+          <td>${element?.name}</td>
+          <td>${element?.email}</td>
+          <td>${element?.body}</td>
+          `;
+            // console.log(element?.id);
+            // console.log(element?.postId);
+            // console.log(element?.name);
+            // console.log(element?.email);
+            // console.log(element?.body);
+
+            tbody.appendChild(tr);
+        });
+        console.log("result",data);
+      }
+      catch (error){
+        console.log("error",error);
+      }
+    }
+
+    function deleteData(id){
+      try{
+       $.ajax({
+        url: `https://jsonplaceholder.typicode.com/comments/${id}`,
+        method:"GET",
+        success: function(res) {
+          console.log("Deleted successfully",res);
+          // Remove the deleted row from the table
+          const row = document.querySelector(`tr[data-id='${id}']`);
+          if (row) {
+            row.remove();
+          }
+        },
+        error: function(xhr, status, error) {
+          console.error("Error deleting data:", error);
+        }
+       })
+      }
+      catch (error){
+        console.log("error",error);
+      }
+    }
+  </script>
+</body>
+</html>
