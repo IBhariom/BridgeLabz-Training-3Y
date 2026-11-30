@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            width: 700px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .dashboard {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 180px;
+            border-radius: 10px;
+        }
+
+        .card h2 {
+            color: blue;
+        }
+
+        .skeleton {
+            background: #ddd;
+            height: 30px;
+            width: 80px;
+            margin: 15px auto;
+            border-radius: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        #warning {
+            color: red;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Admin Dashboard</h1>
+
+        <p id="warning"></p>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Users</h3>
+                <div id="users" class="skeleton"></div>
+            </div>
+
+            <div class="card">
+                <h3>Total Orders</h3>
+                <div id="orders" class="skeleton"></div>
+            </div>
+
+            <div class="card">
+                <h3>Total Products</h3>
+                <div id="products" class="skeleton"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="q4js.js"></script>
+
+</body>
+</html>

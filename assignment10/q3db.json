@@ -1,0 +1,28 @@
+{
+    "tasks": [
+        {
+            "id": 1,
+            "title": "Learn JavaScript",
+            "priority": "low",
+            "completed": false
+        },
+        {
+            "id": 2,
+            "title": "Complete Assignment",
+            "priority": "medium",
+            "completed": false
+        },
+        {
+            "id": 3,
+            "title": "Practice DSA",
+            "priority": "high",
+            "completed": true
+        },
+        {
+            "id": 4,
+            "title": "Learn jQuery AJAX",
+            "priority": "medium",
+            "completed": false
+        }
+    ]
+}
