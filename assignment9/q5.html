@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 30px;
+        }
+
+        .topic {
+            background: lightblue;
+            padding: 15px;
+            margin: 10px auto;
+            width: 300px;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #message {
+            color: green;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <h1>Subscription Management</h1>
+
+    <button id="subscribe">Subscribe</button>
+    <button id="unsubscribe">Unsubscribe</button>
+
+    <h2>Subscription Topics</h2>
+
+    <div id="topics">
+
+        <div class="topic">
+            <span>Technology Updates</span>
+            <button class="remove">Remove</button>
+        </div>
+
+        <div class="topic">
+            <span>Sports Updates</span>
+            <button class="remove">Remove</button>
+        </div>
+
+    </div>
+
+    <br>
+
+    <input type="text" id="topicInput" placeholder="Enter new topic">
+    <button id="addTopic">Add Topic</button>
+
+    <div id="message"></div>
+
+    <script src="q5js.js"></script>
+
+</body>
+</html>

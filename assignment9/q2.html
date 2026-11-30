@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Products</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .products {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .product {
+            position: relative;
+            border: 2px solid #ddd;
+            padding: 20px;
+            width: 200px;
+            cursor: pointer;
+        }
+
+        .active {
+            background-color: lightblue;
+        }
+
+        .details {
+            display: none;
+        }
+
+        .product:hover .details {
+            display: block;
+        }
+
+        .favorite.selected {
+            background-color: pink;
+            color: red;
+        }
+
+        /* Discount attribute selector */
+        .product[data-discount="true"] {
+            border: 2px solid orange;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Our Products</h1>
+
+    <div class="products">
+
+        <div class="product" data-stock="available" data-discount="true">
+            <h2>Headphones</h2>
+            <p>Price: ₹1999</p>
+            <p class="details">Wireless headphones with noise cancellation.</p>
+            <button class="favorite">♡ Favorite</button>
+        </div>
+
+        <div class="product" data-stock="out" data-discount="false">
+            <h2>Smart Watch</h2>
+            <p>Price: ₹2999</p>
+            <p class="details">Smart watch with fitness tracking.</p>
+            <button class="favorite">♡ Favorite</button>
+        </div>
+
+        <div class="product" data-stock="available" data-discount="true">
+            <h2>Bluetooth Speaker</h2>
+            <p>Price: ₹1499</p>
+            <p class="details">Portable speaker with powerful sound.</p>
+            <button class="favorite">♡ Favorite</button>
+        </div>
+
+    </div>
+
+    <script src="q2js.js"></script>
+
+</body>
+</html>
